@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vo Long Vu</title>
+    <!-- Import Styles -->
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <!-- Import Vue.js -->
+    <script src="https://unpkg.com/vue@3.0.11/dist/vue.global.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <div class="nav-bar"></div>
+        <div class="product-display">
+          <div class="product-container">
+            <div class="product-image">
+              <!-- image goes here -->
+              <!-- Task 7/ Challenge code: Bind the out-of-stock-img class  -->
+              
+              <!-- Solution 1: -->
+              <img :class="{ 'out-of-stock-img': !inStock }" v-bind:src="image">
+              
+
+              <!-- Solution 2: -->
+              <!-- <img :src="inStock ? image : outStockImage"> -->
+
+              <!-- End Challenge Code of Task 7 -->
+
+            </div>
+            <div class="product-info">
+              <!-- Task 8 -->
+              <h1>{{ title }}</h1>
+              <!-- Task 8: Challenge code -->
+              <p>{{ inSale }}</p>
+              <!-- End Task 8 -->
+
+              <!-- //==Task2==// Challenge code: Description -->
+              <p>Description: {{ description }}</p>
+              <!-- //==Task3==// Challenge code: Product link -->
+              <a v-bind:href="url">Product links</a>
+              <!-- Inventory Status -->
+              <div class="product-inventory">
+                <p v-if="inventory > 10">Inventory: In Stock</p>
+                <p v-else-if="inventory <= 10 && inventory > 0">Inventory: Almost sold out</p>
+                <p v-else>Inventory: Out of Stock</p>
+              </div>
+
+
+              <!-- Task 5: Challenge code -->
+            <div v-for="size in sizes" :key="size.id"> 
+                <p>Size: {{ size.type }}</p>
+            </div>
+
+            <!-- Task4: Stock Status -->
+            <div>
+              <p v-if="inStock">Instock Status: In Stock</p>
+              <p v-else>Instock Status: Out of Stock</p>
+            </div>Product details:
+              <ul>
+                <li v-for="detail in details">{{ detail }}</li>
+              </ul>
+
+              <!-- Task8 -->
+              <div 
+                v-for="(variant, index) in variants" 
+                :key="variant.id"
+                @mouseover="updateVariant(index)"
+                class="color-circle"    
+                :style="{ backgroundColor: variant.color }"
+              >
+                <p>{{ variant.color }}</p>
+              </div>
+              <!-- Cart -->
+              <div class="cart">Cart({{ cart }})</div>
+              <button 
+                class="button"
+                :class="{ disabledButton: !inStock }"
+                :disabled="!inStock"
+                v-on:click="addToCart">
+                Add to Cart
+              </button>
+              <!-- //==Task 6==// Code Challenge -->
+              <!-- Remove items from cart button -->
+              <button 
+                class="button"
+                :class="{ disabledButton: !cart }"
+                :disabled="!cart"
+                @click="removeFromCart"
+                >
+                Remove items from cart
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+    
+      
+    <!-- Import App -->
+    <script src="./main.js"></script>
+
+    <!-- Mount App -->
+     <script>
+      const mountedApp = app.mount('#app')
+     </script>
+  </body>
+</html>
